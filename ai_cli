@@ -1,0 +1,64 @@
+#!/bin/bash
+# 全局AI_CLI启动脚本 - 可在任意路径下执行
+
+# 获取当前工作目录
+CURRENT_WORK_DIR="$(pwd)"
+
+# 获取脚本所在目录（AI_CLI目录）
+# 处理符号链接的情况
+if [ -L "${BASH_SOURCE[0]}" ]; then
+    # 如果是符号链接，获取链接目标的目录
+    SCRIPT_PATH="$(readlink "${BASH_SOURCE[0]}")"
+    SCRIPT_DIR="$(cd "$(dirname "$SCRIPT_PATH")" && pwd)"
+else
+    # 如果不是符号链接，直接获取目录
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+fi
+
+# 输出启动信息（已禁用，只在非交互模式下静默运行）
+# echo "🚀 启动AI助手 - Cursor Chat模拟器"
+# echo "📁 当前工作目录: $CURRENT_WORK_DIR"
+# echo "🤖 AI_CLI位置: $SCRIPT_DIR"
+# echo "=" * 50
+
+# 切换到AI_CLI目录
+cd "$SCRIPT_DIR"
+
+# 检查主程序是否存在
+if [ ! -f "cursor_chat_simulator.py" ]; then
+    echo "❌ 错误：找不到cursor_chat_simulator.py"
+    echo "   请确保ai_cli脚本在正确的AI_CLI目录中"
+    exit 1
+fi
+
+# 智能代理配置
+# 检查是否使用OpenAI API（根据参数判断）
+USING_OPENAI=false
+for arg in "$@"; do
+    if [[ "$arg" == *"api.openai.com"* ]] || [[ "$arg" == "gpt-"* ]]; then
+        USING_OPENAI=true
+        break
+    fi
+done
+
+if [ "$USING_OPENAI" = true ]; then
+    # 使用OpenAI API时，设置HTTP代理（用于突破地区限制）
+    # echo "🌐 检测到OpenAI API使用，配置代理设置..."  # 静默运行
+    export http_proxy=http://proxyhk.zte.com.cn:80
+    export https_proxy=http://proxyhk.zte.com.cn:80
+    unset all_proxy  # 取消SOCKS代理，只保留HTTP代理
+else
+    # 使用DeepSeek或其他API时，取消所有代理
+    unset all_proxy
+    unset http_proxy
+    unset https_proxy
+fi
+
+# 设置API密钥（如果环境变量未设置）
+if [ -z "$GLM_API_KEY" ] && [ -z "$DEEPSEEK_API_KEY" ] && [ -z "$OPENAI_API_KEY" ]; then
+    export GLM_API_KEY=e97f37380bd14103836f72e55e467c2e.KeTstE8EgeJpyRib
+fi
+
+# 启动程序，传递工作目录参数
+# 使用conda环境的python3，确保能找到openai库
+~/opt/anaconda3/bin/python3 cursor_chat_simulator.py --work-dir "$CURRENT_WORK_DIR" "$@"

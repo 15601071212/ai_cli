@@ -1,0 +1,18 @@
+{
+  "api_key": "e97f37380bd14103836f72e55e467c2e.KeTstE8EgeJpyRib",
+  "model": "glm-4.5",
+  "base_url": "https://open.bigmodel.cn/api/paas/v4",
+  "description": {
+    "api_key": "您的GLM API密钥",
+    "model": "使用的模型名称，默认为glm-4.5",
+    "base_url": "GLM API的基础URL"
+  },
+  "usage": {
+    "command_line": "python3 cursor_chat_simulator.py --config cursor_chat_config.json",
+    "environment_variables": [
+      "export GLM_API_KEY=e97f37380bd14103836f72e55e467c2e.KeTstE8EgeJpyRib",
+      "export DEEPSEEK_API_KEY=your-deepseek-key",
+      "export OPENAI_API_KEY=your-openai-key"
+    ]
+  }
+}

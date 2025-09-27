@@ -1,0 +1,32 @@
+{
+  "api_key": "your-api-key-here",
+  "model": "glm-4.5",
+  "base_url": "https://open.bigmodel.cn/api/paas/v4",
+  "description": {
+    "api_key": "您的API密钥 - GLM、DeepSeek或OpenAI",
+    "model": "使用的模型名称，如glm-4.5, DeepSeek-V3, gpt-4o等", 
+    "base_url": "API的基础URL - GLM、DeepSeek或OpenAI"
+  },
+  "usage": {
+    "command_line": "python3 cursor_chat_simulator.py --config cursor_chat_config.json",
+    "environment_variables": [
+      "export GLM_API_KEY=your-glm-key",
+      "export DEEPSEEK_API_KEY=your-deepseek-key",
+      "export OPENAI_API_KEY=your-openai-key"
+    ]
+  },
+  "supported_apis": {
+    "glm": {
+      "base_url": "https://open.bigmodel.cn/api/paas/v4",
+      "models": ["glm-4.5", "glm-4", "glm-3-turbo"]
+    },
+    "deepseek": {
+      "base_url": "https://maas-apigateway.dt.zte.com.cn/model/deepseek-671b/v1/",
+      "models": ["DeepSeek-V3"]
+    },
+    "openai": {
+      "base_url": "https://api.openai.com/v1",
+      "models": ["gpt-4o", "gpt-4-turbo", "gpt-4", "gpt-3.5-turbo"]
+    }
+  }
+}
